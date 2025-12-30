@@ -10,30 +10,33 @@ create table users(
     your_password varchar(20) not null
 ) comment "create table user";
 
-create table comments(
-   id_comments int primary key  auto_increment,
-   content text not null,
-   date_pub date
-) comment "create table comments";
-
 create table category(
    id_category int primary key auto_increment,
     T_name varchar(30)
 ) comment "create table category";
 
 create table article(
-   id_article int primary key auto_increment,
+    id_article int primary key auto_increment,
     title varchar(30) not null ,
     content text not null,
     date_pub date,
     T_statsu enum("published","draft") default "draft",
     id_user int,
     id_category int,
-    id_comments int,
-	foreign key (id_comments) references comments (id_comments),
     foreign key (id_category) references category(id_category),
     foreign key (id_user) references users(id_user)
 );
+
+create table comments(
+   id_comments int primary key  auto_increment,
+   content text not null,
+   date_pub date,
+   id_user int,
+   id_article int,
+   foreign key (id_user) references users(id_user),
+   foreign key (id_article) references article(id_user)
+
+) comment "create table comments";
 
 insert  into category(T_name)
 values  ("CSS"),
